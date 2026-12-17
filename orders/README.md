@@ -53,8 +53,9 @@ Continue only if `demo-orders-dev-first` is available for this demo.
     jets deploy
     jets info
 
-Use a [signed request](https://rubyonjets.com/docs/v7/debug/function-url/)
-for the IAM-protected Function URL. An unsigned request can return 403.
+Append `/orders` to the Function URL from `jets info` and open it in a
+browser. This demo is public by default. See [Function URL access](https://rubyonjets.com/docs/v7/debug/function-url/)
+to require AWS credentials.
 
 In the SQS console, find the queue created by this stack and send
 `{"order_id":"42"}`. Check the worker logs for order 42. Deleting the

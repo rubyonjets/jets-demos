@@ -40,8 +40,9 @@ Continue only if `demo-order-page-dev-first` is available for this demo.
     jets deploy
     jets info
 
-Use a [signed request](https://rubyonjets.com/docs/v7/debug/function-url/)
-for the IAM-protected Function URL. An unsigned request can return 403.
+Append `/orders/42` to the Function URL from `jets info` and open it in a
+browser. This demo is public by default. See [Function URL access](https://rubyonjets.com/docs/v7/debug/function-url/)
+to require AWS credentials.
 
 To clean up, check the account and stack with `jets info`. Once you
 confirm it's your disposable stack, run `jets delete` in the same shell.
