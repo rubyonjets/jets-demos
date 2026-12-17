@@ -1,0 +1,31 @@
+#!/usr/bin/env ruby
+require "yaml"
+
+# Check each app using only its own bundle, without deploying it.
+expected = {
+  "orders-api" => %w[WebFunction WebFunctionUrl],
+  "orders" => %w[WebFunction WebFunctionUrl OrdersJobHandleSqsQueue OrdersJobHandleEventSourceMapping DigestJobPerformEventsRule],
+  "order-page" => %w[WebFunction WebFunctionUrl],
+  "sqs" => %w[OrdersJobHandleSqsQueue OrdersJobHandleEventSourceMapping],
+  "scheduled" => %w[DigestJobPerformEventsRule],
+  "s3" => %w[UploadJobPerformS3Rule],
+  "direct" => %w[ReceiptJobDeliverFunction]
+}
+
+ENV["JETS_ENV"] = "development"
+ENV.delete("JETS_EXTRA")
+ENV["BUNDLE_FROZEN"] = "true"
+ENV["AWS_EC2_METADATA_DISABLED"] = "true"
+
+expected.each do |app, resources|
+  Dir.chdir(File.expand_path("../#{app}", __dir__)) do
+    puts "Checking #{app}"
+    system("bundle", "exec", "rspec", exception: true)
+    system("jets", "build", "--templates", exception: true)
+    stack = YAML.safe_load_file("tmp/jets-go/demo-#{app}-dev/templates/stack.yml").fetch("Resources")
+    missing = resources - stack.keys
+    abort "#{app} is missing #{missing.join(", ")}" unless missing.empty?
+    functions = stack.values.count { |resource| resource.fetch("Type") == "AWS::Lambda::Function" }
+    abort "Unexpected function count in #{app}" unless functions == ((app == "orders") ? 3 : 1)
+  end
+end

@@ -1,0 +1,7 @@
+**/.bundle/
+**/.env*
+**/tmp/
+**/log/
+**/vendor/bundle/
+**/coverage/
+.DS_Store
