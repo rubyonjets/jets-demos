@@ -1,6 +1,7 @@
 # Render an HTML order page
 
-Serve a pickup ticket with a controller and an ERB template. No database or JavaScript build is required.
+Serve a pickup ticket from an API app with one plain ERB template. The
+controller needs no database or JavaScript build.
 
 ## Run locally
 
