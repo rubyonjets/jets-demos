@@ -4,8 +4,8 @@ Prepare a receipt from an order ID without adding a queue or schedule. This exam
 
 ## Run locally
 
-Use Ruby 3.4, Bundler, the [Jets](https://rubyonjets.com/) 7 preview CLI and the private Jets
-7.0.0.alpha1 gem. From this directory, run the following.
+Use Ruby 3.4, Bundler, the [Jets](https://rubyonjets.com/) 7 CLI and the
+Jets 7.0.0.alpha1 gem. From this directory, run the following.
 
     bundle install
     bundle exec rspec
@@ -22,9 +22,8 @@ invokes Lambda asynchronously from a deployed function.
 
 ## Deploy to a development account
 
-Choose a unique suffix for
-your own stack and verify your AWS account. AWS resources can incur
-charges. Replace the profile and region with your own.
+Choose a unique suffix for your stack and verify your AWS account.
+AWS resources can incur charges. Replace the profile and region with your own.
 
     export AWS_PROFILE=your-dev-profile
     export AWS_REGION=us-west-2

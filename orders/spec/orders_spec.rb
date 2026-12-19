@@ -17,6 +17,20 @@ RSpec.describe OrdersController, type: :controller do
     expect(response.status).to eq(404)
   end
 
+  it "renders the same order as an HTML pickup ticket" do
+    get "/orders/42/pickup"
+    expect(response.status).to eq(200)
+    expect(response.body.scan(/<!doctype html>/i).size).to eq(1)
+    expect(response.body).to include("Order 42", "2 × Coffee mug", "2400 cents")
+    get "/orders/43/pickup"
+    expect(response.body).to include("Order 43", "1 × T-shirt", "2500 cents")
+  end
+
+  it "returns 404 for a missing pickup ticket" do
+    get "/orders/99/pickup"
+    expect(response.status).to eq(404)
+  end
+
   def preview(values)
     event = {
       "version" => "2.0", "rawPath" => "/orders/preview",

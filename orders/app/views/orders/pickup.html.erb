@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order <%= @order.fetch(:id) %></title>
+    <style>
+      body { font: 1.1rem/1.6 system-ui, sans-serif; color: #17233c; margin: 10vh auto; max-width: 32rem; padding: 1rem; }
+      small { color: #a71c33; font-weight: bold; }
+      h1 { margin: .2rem 0; }
+      ul { padding: 0; list-style: none; }
+      li { border-top: 1px solid #dedfe3; padding: .8rem 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>READY FOR PICKUP</small>
+      <h1>Order <%= @order.fetch(:id) %></h1>
+      <p>Show this number when you collect your order.</p>
+      <ul>
+        <li><%= @order.fetch(:quantity) %> × <%= Order::NAMES.fetch(@order.fetch(:sku)) %></li>
+      </ul>
+      <p>Total: <%= @order.fetch(:total_cents) %> cents</p>
+    </main>
+  </body>
+</html>

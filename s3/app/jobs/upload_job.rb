@@ -1,5 +1,5 @@
 class UploadJob < ApplicationJob
-  s3_event "replace-with-your-demo-bucket", via: :eventbridge
+  s3_event "replace-with-your-demo-bucket"
 
   def perform
     s3_objects.each do |object|

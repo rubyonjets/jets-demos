@@ -5,13 +5,12 @@ complete app with its own Gemfile, lockfile, examples and tests. Copy
 one folder into an empty repository to start your own project. Change
 `config.project_name` in config/application.rb before deploying it.
 
-**Private preview.** Use Ruby 3.4, Bundler, the Jets 7 CLI and the
-private Jets 7.0.0.alpha1 gem. The preview gem must already be installed
-or available in your local gem cache. No AWS credentials are needed to
-run the tests.
+Use Ruby 3.4, Bundler and the Jets 7 CLI. Install the private Jets
+7.0.0.alpha1 gem or have it available in your local gem cache.
+You can run the tests without AWS credentials.
 
     git clone https://github.com/rubyonjets/jets-demos.git
-    cd jets-demos/orders-api
+    cd jets-demos/orders
     bundle install
     bundle exec rspec
     jets server -b 127.0.0.1 -p 8888
@@ -21,18 +20,30 @@ Expect two mugs for 2,400 cents. Stop the server with Ctrl+C.
 
 | Starter | What to try |
 | --- | --- |
-| [Orders API](orders-api/) | Look up an order and calculate a price from a JSON request. |
-| [Orders API, worker and scheduler](orders/) | Run an API, an SQS consumer and a daily report in one app. |
-| [Process SQS messages](sqs/) | Use one Ruby method to create a queue and process every record in a batch.. |
+| [Orders](orders/) | Serve JSON and HTML, process an SQS message and run a daily report in one app. |
+| [Process SQS messages](sqs/) | Use one Ruby method to create a queue and process every record in a batch. |
 | [Schedule a weekday report](scheduled/) | Run a Ruby job at 09:00 UTC every Monday through Friday. |
-| [Handle S3 uploads](s3/) | Read the size of an uploaded object from an EventBridge notification without downloading the file.. |
+| [Handle S3 uploads](s3/) | Read the size of an uploaded object from an EventBridge notification without downloading the file. |
 | [Invoke a Ruby job directly](direct/) | Prepare a receipt from an order ID without adding a queue or schedule. |
-| [Render an HTML order page](order-page/) | Serve a pickup ticket with a controller and an ERB template. |
 
 ## Verify the examples
 
 From the repository root, run `ruby bin/check` after installing the
 bundles. It runs each app’s specs without deploying anything.
+
+Run `ruby bin/check-generator` to compare all five demos against fresh
+API and job starters. It runs `jets new` in a temporary directory, skips
+Git and bundle installation, and reports differences without editing
+the demos. It checks framework defaults, shared dependencies, base
+classes and the health route. The demos supply their own code and routes,
+pin the framework gem and omit the debugger and database.
+
+With sibling `jets-cli` and `jets7` checkouts the check uses
+`../jets-cli/bin/jets` and `../jets7/Gemfile`. Otherwise it uses the Jets
+CLI on your PATH and its generator. To select a local build explicitly,
+set both paths when you run the check.
+
+    JETS_CLI=/path/to/jets JETS_FRAMEWORK_GEMFILE=/path/to/jets7/Gemfile ruby bin/check-generator
 
 Each README covers the AWS steps and cleanup separately. Use a dedicated
 development account. The S3 example also needs an existing bucket for

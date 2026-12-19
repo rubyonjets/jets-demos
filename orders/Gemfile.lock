@@ -291,6 +291,7 @@ DEPENDENCIES
   puma
   rack
   rspec
+  zeitwerk (>= 2.6.12)
 
 BUNDLED WITH
    2.7.2

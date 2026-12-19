@@ -1,4 +1,5 @@
 class Order
+  NAMES = {"mug" => "Coffee mug", "tee" => "T-shirt"}.freeze
   PRICES = {"mug" => 1200, "tee" => 2500}.freeze
   SAMPLES = {"42" => ["mug", 2], "43" => ["tee", 1]}.freeze
 

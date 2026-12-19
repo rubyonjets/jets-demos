@@ -1,11 +1,13 @@
-# Orders API, worker and scheduler
+# Orders API, pickup tickets and jobs
 
-Run an API, an SQS consumer and a daily report in one app. All three read the same two sample orders from app/models/order.rb. Each runs in a separate Lambda function.
+Look up an order as JSON, show its pickup ticket in a browser and process
+it in an SQS worker. A scheduled job totals both sample orders daily.
+All four examples use app/models/order.rb. No database is required.
 
 ## Run locally
 
-Use Ruby 3.4, Bundler, the [Jets](https://rubyonjets.com/) 7 preview CLI and the private Jets
-7.0.0.alpha1 gem. From this directory, run the following.
+Use Ruby 3.4, Bundler, the [Jets](https://rubyonjets.com/) 7 CLI and the
+Jets 7.0.0.alpha1 gem. From this directory, run the following.
 
     bundle install
     bundle exec rspec
@@ -14,12 +16,21 @@ Start the API.
 
     jets server -b 127.0.0.1 -p 8888
 
-From another terminal, run the following.
+In another terminal, try a lookup and a quote.
 
     curl http://127.0.0.1:8888/orders/42
+    curl -H 'Content-Type: application/json' -d '{"sku":"tee","quantity":2}' http://127.0.0.1:8888/orders/preview
 
-Expect two mugs for 2,400 cents. Stop the server with Ctrl+C, run
-`jets console` and try the other two entry points.
+Order 42 contains two mugs for 2,400 cents. The quote for two T-shirts
+totals 5,000 cents. Try a negative quantity for a 422 response.
+
+Open the [pickup ticket](http://127.0.0.1:8888/orders/42/pickup) in a browser.
+The ERB template in app/views/orders/pickup.html.erb shows the same order
+as the JSON response. Try order 43 for a T-shirt or 99 for a 404.
+
+## Run the worker and report
+
+Stop the server with Ctrl+C, run `jets console` and try both jobs.
 
 ```ruby
 message = {"body" => JSON.generate(order_id: "42")}
@@ -34,9 +45,11 @@ results. Replace the sample data with durable storage before saving orders.
 
 ## Deploy to a development account
 
-Choose a unique suffix for
-your own stack and verify your AWS account. AWS resources can incur
-charges. Replace the profile and region with your own.
+One deploy creates a public web function for JSON and HTML, an SQS queue
+and worker, and a scheduled Lambda for the daily report.
+
+Choose a unique suffix for your stack and verify your AWS account.
+AWS resources can incur charges. Replace the profile and region with your own.
 
     export AWS_PROFILE=your-dev-profile
     export AWS_REGION=us-west-2
@@ -50,7 +63,7 @@ Continue only if `demo-orders-dev-first` is available for this demo.
     jets deploy
     jets info
 
-Append `/orders` to the Function URL from `jets info` and open it in a
+Append `/orders/42` or `/orders/42/pickup` to the Function URL from `jets info` and open it in a
 browser. This demo is public by default. See [Function URL access](https://rubyonjets.com/docs/v7/debug/function-url/)
 to require AWS credentials.
 

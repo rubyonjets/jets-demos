@@ -1,0 +1,69 @@
+#!/usr/bin/env ruby
+require "tmpdir"
+require "pathname" # Required on Ruby 3.4
+require_relative "demos"
+
+ROOT = Pathname.new(__dir__).parent
+CLI = ENV.fetch("JETS_CLI") do
+  local = ROOT.parent.join("jets-cli/bin/jets")
+  local.executable? ? local.to_s : "jets"
+end
+framework = ROOT.parent.join("jets7/Gemfile")
+ENV["JETS_FRAMEWORK_GEMFILE"] ||= framework.to_s if framework.file?
+
+# Compare the scaffold, leaving the lessons, assets and app-specific routes alone.
+COMMON = %w[.gitignore .jetsignore .rspec Rakefile Gemfile config/application.rb
+  app/jobs/application_job.rb spec/spec_helper.rb].freeze
+API = %w[config.ru app/controllers/application_controller.rb config/routes.rb
+  config/initializers/filter_parameter_logging.rb spec/controllers/health_spec.rb].freeze
+
+def defaults(path, file)
+  lines = path.readlines.map(&:strip).reject { |line| line.empty? || line.start_with?("#") }
+  case file
+  when "config/application.rb"
+    lines.reject { |line| line.start_with?("module ", "config.project_name =") }
+  when "config/routes.rb"
+    lines.grep(/jets\/health/)
+  when "Gemfile"
+    # Demos pin the packaged gem, omit the debugger and use either quote style.
+    lines.reject { |line| line.match?(/\Agem ['"]byebug['"]/) }.map do |line|
+      line.tr("'", '"').sub(/\Agem "jets", .*/, 'gem "jets"')
+    end
+  else
+    lines
+  end
+end
+
+failures = 0
+Dir.mktmpdir("jets-starters") do |dir|
+  DEMOS.values.uniq.each do |mode|
+    name = "starter-#{mode}"
+    system(CLI, "new", name, "--mode", mode, "--no-database", "--skip-bundle",
+      "--skip-git", "--quiet", chdir: dir, exception: true)
+    starter = Pathname.new(dir).join(name)
+    files = COMMON + Dir.glob("config/environments/*.rb", base: starter)
+    files += API if mode == "api"
+    DEMOS.each do |app, type|
+      next unless type == mode
+      puts "Checking #{app} against #{mode}"
+      (files | Dir.glob("config/environments/*.rb", base: ROOT.join(app))).each do |file|
+        actual = ROOT.join(app, file)
+        unless actual.file? && starter.join(file).file?
+          warn "  FAIL #{app}/#{file} missing from #{actual.file? ? "generator" : "demo"}"
+          failures += 1
+          next
+        end
+        expected = defaults(starter.join(file), file)
+        found = defaults(actual, file)
+        missing = expected - found
+        next if expected == found
+        next if %w[.gitignore .jetsignore].include?(file) && missing.empty?
+        warn "  FAIL #{app}/#{file} differs from jets new"
+        missing.each { |line| warn "    Missing: #{line}" }
+        failures += 1
+      end
+    end
+  end
+end
+abort "Files needing review: #{failures}" if failures.positive?
+puts "All #{DEMOS.size} demos match the generator defaults."

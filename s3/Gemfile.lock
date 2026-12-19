@@ -286,6 +286,7 @@ DEPENDENCIES
   irb
   jets (= 7.0.0.alpha1)
   rspec
+  zeitwerk (>= 2.6.12)
 
 BUNDLED WITH
    2.7.2

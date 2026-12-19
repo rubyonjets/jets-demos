@@ -1,12 +1,13 @@
 source "https://rubygems.org"
 
-gem "benchmark"
 gem "jets", "7.0.0.alpha1"
+gem "benchmark"
+gem "zeitwerk", ">= 2.6.12"
 
 group :development, :test do
   gem "irb", require: false
-  gem "puma"
   gem "rack"
+  gem "puma"
 end
 
 group :test do

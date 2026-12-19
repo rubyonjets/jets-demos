@@ -1,13 +1,13 @@
 #!/usr/bin/env ruby
 # Check each app using only its own bundle, without deploying it.
-apps = %w[orders-api orders order-page sqs scheduled s3 direct]
+require_relative "demos"
 
 ENV["JETS_ENV"] = "development"
 ENV.delete("JETS_EXTRA")
 ENV["BUNDLE_FROZEN"] = "true"
 ENV["AWS_EC2_METADATA_DISABLED"] = "true"
 
-apps.each do |app|
+DEMOS.each_key do |app|
   Dir.chdir(File.expand_path("../#{app}", __dir__)) do
     puts "Checking #{app}"
     system("bundle", "exec", "rspec", exception: true)

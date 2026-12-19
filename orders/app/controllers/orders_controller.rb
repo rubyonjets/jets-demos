@@ -13,6 +13,13 @@ class OrdersController < ApplicationController
     render json: order
   end
 
+  def pickup
+    @order = Order.find(params[:id])
+    return render plain: "Order not found", status: 404 unless @order
+
+    render "orders/pickup", layout: false, formats: [:html]
+  end
+
   def preview
     quote = Order.quote(params[:sku], params[:quantity])
     return render json: {error: "Send mug or tee and a quantity from 1 to 100"}, status: 422 unless quote

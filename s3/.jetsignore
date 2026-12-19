@@ -1,1 +1,3 @@
+# Exclude local files from the Lambda ZIP.
+/public/files
 README.md
