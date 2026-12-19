@@ -9,7 +9,6 @@ Use Ruby 3.4, Bundler, the [Jets](https://rubyonjets.com/) 7 preview CLI and the
 
     bundle install
     bundle exec rspec
-    jets build --templates
 
 In `jets console`, simulate an upload.
 
@@ -27,8 +26,7 @@ bucket from this job, which can create a loop.
 
 ## Deploy to a development account
 
-Review the template in tmp/jets-go/demo-s3-dev/templates/stack.yml
-with the default development settings. Choose a unique suffix for
+Choose a unique suffix for
 your own stack and verify your AWS account. AWS resources can incur
 charges. Replace the profile and region with your own.
 
@@ -37,7 +35,6 @@ charges. Replace the profile and region with your own.
     export JETS_ENV=development
     export JETS_EXTRA=first
     aws sts get-caller-identity
-    jets build --templates
     jets info
 
 Continue only if `demo-s3-dev-first` is available for this demo.

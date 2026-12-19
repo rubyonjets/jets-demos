@@ -9,7 +9,6 @@ Use Ruby 3.4, Bundler, the [Jets](https://rubyonjets.com/) 7 preview CLI and the
 
     bundle install
     bundle exec rspec
-    jets build --templates
 
 In `jets console`, simulate a Monday morning.
 
@@ -18,12 +17,11 @@ DigestJob.perform_now(:perform, {"time" => "2026-01-05T09:00:00Z"})
 ```
 
 Expect `Weekday report at 2026-01-05T09:00:00Z`. Replace the cron line
-with `rate "1 day"` for a daily interval and rebuild the template.
+with `rate "1 day"` for a daily interval and rerun the spec.
 
 ## Deploy to a development account
 
-Review the template in tmp/jets-go/demo-scheduled-dev/templates/stack.yml
-with the default development settings. Choose a unique suffix for
+Choose a unique suffix for
 your own stack and verify your AWS account. AWS resources can incur
 charges. Replace the profile and region with your own.
 
@@ -32,7 +30,6 @@ charges. Replace the profile and region with your own.
     export JETS_ENV=development
     export JETS_EXTRA=first
     aws sts get-caller-identity
-    jets build --templates
     jets info
 
 Continue only if `demo-scheduled-dev-first` is available for this demo.
