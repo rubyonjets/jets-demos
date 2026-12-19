@@ -1,5 +1,10 @@
 # Schedule a weekday report
 
+<a href="https://rubyonjets.com/">
+  <img src="https://img.boltops.com/tools/jets/brand/deploy-with-jets.png"
+       alt="Deploy with Jets" width="164" height="48">
+</a>
+
 Run a Ruby job at 09:00 UTC every Monday through Friday. Use the event time so retries refer to the same report.
 
 ## Run locally

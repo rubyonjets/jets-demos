@@ -1,5 +1,10 @@
 # Orders API, pickup tickets and jobs
 
+<a href="https://rubyonjets.com/">
+  <img src="https://img.boltops.com/tools/jets/brand/deploy-with-jets.png"
+       alt="Deploy with Jets" width="164" height="48">
+</a>
+
 Look up an order as JSON, show its pickup ticket in a browser and process
 it in an SQS worker. A scheduled job totals both sample orders daily.
 All four examples use app/models/order.rb. No database is required.

@@ -1,5 +1,10 @@
 # Jets 7 demos
 
+<a href="https://rubyonjets.com/">
+  <img src="https://img.boltops.com/tools/jets/brand/deploy-with-jets.png"
+       alt="Deploy with Jets" width="164" height="48">
+</a>
+
 Use [Jets](https://rubyonjets.com/) to run a Ruby API or try a single event. Each folder is a
 complete app with its own Gemfile, lockfile, examples and tests. Copy
 one folder into an empty repository to start your own project. Change

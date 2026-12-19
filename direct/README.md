@@ -1,5 +1,10 @@
 # Invoke a Ruby job directly
 
+<a href="https://rubyonjets.com/">
+  <img src="https://img.boltops.com/tools/jets/brand/deploy-with-jets.png"
+       alt="Deploy with Jets" width="164" height="48">
+</a>
+
 Prepare a receipt from an order ID without adding a queue or schedule. This example logs the receipt and never sends email.
 
 ## Run locally

@@ -1,5 +1,10 @@
 # Process SQS messages
 
+<a href="https://rubyonjets.com/">
+  <img src="https://img.boltops.com/tools/jets/brand/deploy-with-jets.png"
+       alt="Deploy with Jets" width="164" height="48">
+</a>
+
 Use one Ruby method to create a queue and process every record in a batch.
 
 ## Run locally

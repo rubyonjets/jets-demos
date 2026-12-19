@@ -1,5 +1,10 @@
 # Handle S3 uploads
 
+<a href="https://rubyonjets.com/">
+  <img src="https://img.boltops.com/tools/jets/brand/deploy-with-jets.png"
+       alt="Deploy with Jets" width="164" height="48">
+</a>
+
 Read the size of an uploaded object from an EventBridge notification without downloading the file.
 
 ## Run locally
