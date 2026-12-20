@@ -2,8 +2,7 @@
 # Check each app using only its own bundle, without deploying it.
 require_relative "demos"
 
-ENV["JETS_ENV"] = "development"
-ENV.delete("JETS_EXTRA")
+%w[JETS_PREVIEW JETS_PREVIEW_LIMIT RAILS_ENV RACK_ENV].each { |key| ENV.delete(key) }
 ENV["BUNDLE_FROZEN"] = "true"
 ENV["AWS_EC2_METADATA_DISABLED"] = "true"
 

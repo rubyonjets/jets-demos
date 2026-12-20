@@ -21,6 +21,8 @@ def defaults(path, file)
   lines = path.readlines.map(&:strip).reject { |line| line.empty? || line.start_with?("#") }
   case file
   when "config/application.rb"
+    # The demos explicitly run Lambda in production mode on every deployment.
+    lines.map! { |line| line.delete_suffix('.merge("RAILS_ENV" => "production", "RACK_ENV" => "production")') }
     lines.reject { |line| line.start_with?("module ", "config.project_name =") }
   when "config/routes.rb"
     lines.grep(/jets\/health/)

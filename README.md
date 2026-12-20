@@ -43,6 +43,14 @@ the demos. It checks framework defaults, shared dependencies, base
 classes and the health route. The demos supply their own code and routes,
 pin the framework gem and omit the debugger and database.
 
+## Deployment and runtime
+
+Use `JETS_ENV=dev` for the examples. The deployed functions run with
+`RAILS_ENV=production` and `RACK_ENV=production` even on the dev stack.
+Set `JETS_ENV=prod` for a separate production deployment. For the orders
+API, [set the web signing key](https://rubyonjets.com/docs/v7/deploy/#set-the-web-signing-key)
+before deploying to prod.
+
 With sibling `jets-cli` and `jets7` checkouts the check uses
 `../jets-cli/bin/jets` and `../jets7/Gemfile`. Otherwise it uses the Jets
 CLI on your PATH and its generator. To select a local build explicitly,

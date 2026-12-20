@@ -26,13 +26,17 @@ with `rate "1 day"` for a daily interval and rerun the spec.
 
 ## Deploy to a development account
 
+`JETS_ENV=dev` selects the deployment. In [config/application.rb](config/application.rb),
+the Lambda functions set `RAILS_ENV=production` and `RACK_ENV=production`.
+Local development and tests keep their own settings.
+
 Choose a unique suffix for your stack and verify your AWS account.
 AWS resources can incur charges. Replace the profile and region with your own.
 
     export AWS_PROFILE=your-dev-profile
     export AWS_REGION=us-west-2
-    export JETS_ENV=development
-    export JETS_EXTRA=first
+    export JETS_ENV=dev
+    export JETS_PREVIEW=first
     aws sts get-caller-identity
     jets info
 
