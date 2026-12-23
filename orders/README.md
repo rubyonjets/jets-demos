@@ -12,7 +12,7 @@ All four examples use app/models/order.rb. No database is required.
 ## Run locally
 
 Use Ruby 3.4, Bundler, the [Jets](https://rubyonjets.com/) 7 CLI and the
-Jets 7.0.0.alpha1 gem. From this directory, run the following.
+Jets 7.0.0.rc.1 gem. From this directory, run the following.
 
     bundle install
     bundle exec rspec

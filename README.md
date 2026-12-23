@@ -10,9 +10,9 @@ complete app with its own Gemfile, lockfile, examples and tests. Copy
 one folder into an empty repository to start your own project. Change
 `config.project_name` in config/application.rb before deploying it.
 
-Use Ruby 3.4, Bundler and the Jets 7 CLI. Install the private Jets
-7.0.0.alpha1 gem or have it available in your local gem cache.
-You can run the tests without AWS credentials.
+Use Ruby 3.4 and Bundler. [Install the Jets 7 CLI](https://rubyonjets.com/docs/v7/install/)
+to run the local server. Bundler installs the [Jets 7 release candidate](https://rubyonjets.com/docs/v7/releases/)
+from RubyGems. You can run the tests without AWS credentials.
 
     git clone https://github.com/rubyonjets/jets-demos.git
     cd jets-demos/orders
